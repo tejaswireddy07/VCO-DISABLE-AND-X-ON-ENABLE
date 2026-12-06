@@ -1,4 +1,4 @@
-# VCO-DISABLE-AND-X-ON-ENABLE
+7# VCO-DISABLE-AND-X-ON-ENABLE
 VCO Disable and X on Enable: Pre-synthesis simulation, clock behaviour analysis and verification.
 ## Introduction
 
@@ -157,7 +157,7 @@ cd ~/TASK-11-VCO-DISABLE-X
 ./scripts/run_disable.sh
 ```
 
-### Testbench and Execution Evidence
+### Testbench and Execution
 
 <img width="1920" height="1080" alt="vco disable simulation" src="https://github.com/user-attachments/assets/4fa2ca76-a8f3-4061-8a18-5b9ba8e6cd1d" />
 
