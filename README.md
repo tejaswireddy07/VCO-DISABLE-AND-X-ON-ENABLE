@@ -325,17 +325,6 @@ $finish called at 7001000 (1ps)
 
 The X-condition testbench uses a separate output directory, so its VCD filename does not conflict with the VCO-disable waveform.
 
-## 5.5 Prediction vs Simulation
-
-| Condition | Hand Prediction | Simulation Observation |
-|---|---|---|
-| Normal operation | Clock toggles | Confirmed |
-| VCO disabled | Clock remains LOW | Confirmed |
-| Clock restart | Clock resumes toggling | Confirmed |
-| ENb_VCO = X | Clock becomes unknown | Confirmed |
-| Core state during clock stop | Previous state retained | RV_TO_DAC holds its value |
-
-The simulation results are compared with the expected behaviour documented in the handwritten predictions.
 ## 6. Prediction vs Simulation Results
 
 | Condition | Predicted Behaviour | Actual Simulation Result | Reason for Difference |
