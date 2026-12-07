@@ -220,6 +220,25 @@ The following signals are monitored in GTKWave:
 | OUT | DAC output |
 
 The generated VCD files are opened using GTKWave for waveform analysis.
+### 4.6 Clock and Reset Analysis
+
+**Reset timing:**
+- Reset is initially LOW.
+- Reset becomes HIGH at 20 ns.
+- Reset remains HIGH for 100 ns.
+- Reset returns LOW at 120 ns.
+
+**Reference clock (REF):**
+- The testbench toggles REF every 100 ns.
+- Therefore, the REF clock period is 200 ns.
+- The REF frequency is 5 MHz.
+
+**Custom experiment clock:**
+- The PLL updates its period using `period = refpd / 8`.
+- With a 200 ns REF period, the calculated CLK period is 25 ns.
+- Therefore, the expected CLK frequency is 40 MHz.
+
+The baseline CLK period is reported as approximately 35.4 ns. The reason for the difference is still under investigation and will be documented after verifying the baseline waveform measurements.
 # 5. Simulation Outputs
 
 ## 5.1 Baseline Simulation
