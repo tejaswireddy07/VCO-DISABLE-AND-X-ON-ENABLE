@@ -160,7 +160,7 @@ cd ~/TASK-11-VCO-DISABLE-X
 
 ### Testbench and Execution
 
-<img width="1920" height="1080" alt="vco disable simulation" src="https://github.com/user-attachments/assets/4fa2ca76-a8f3-4061-8a18-5b9ba8e6cd1d" />
+<img width="1920" height="278" alt="vco disable simulation" src="https://github.com/user-attachments/assets/19cc615f-9704-4606-8df2-c005c10fa6da" />
 
 
 ## 4.4 X Condition Experiment – Testbench Stimulus
@@ -203,7 +203,7 @@ cd ~/TASK-11-VCO-DISABLE-X
 
 ### Testbench and Execution Evidence
 
-<img width="1920" height="1080" alt="x condition zoom" src="https://github.com/user-attachments/assets/8dfac2fa-d794-42a7-8736-6296f2d05618" />
+<img width="1920" height="1012" alt="baseline waveform" src="https://github.com/user-attachments/assets/107a26af-8cbf-4a20-953e-2a0bd3a7a1cc" />
 
 
 ## 4.5 Waveform Signals Observed
@@ -236,7 +236,7 @@ The baseline pre-synthesis simulation shows the normal operation of VSDBabySoC.
 - OUT changes according to the DAC input.
 
 **Baseline Waveform:**
-<img width="1920" height="1080" alt="baseline waveform" src="https://github.com/user-attachments/assets/14feba2e-4b1e-4e96-b450-6d531cbd0826" />
+<img width="1920" height="1012" alt="baseline waveform" src="https://github.com/user-attachments/assets/81412275-268b-41f0-9683-1fc1d8b1f8dc" />
 
 
 
@@ -259,11 +259,11 @@ Additional observations:
 - OUT remains unchanged while its input remains unchanged.
 
 **Full VCO Disable Waveform:**
-<img width="1920" height="1080" alt="vco diasable full waveform" src="https://github.com/user-attachments/assets/3bd50967-8796-4c39-85fa-15235452aef1" />
+<img width="1920" height="1010" alt="vco diasable full waveform" src="https://github.com/user-attachments/assets/60633765-a3f7-496a-9df4-0ba9b8b4facf" />
 
 **Combined Disable and Restart Waveform:**
 
-<img width="1920" height="1080" alt="combined disable restart" src="https://github.com/user-attachments/assets/8ba92818-e4bf-45e8-b5cd-97aefba57fe7" />
+<img width="1920" height="1018" alt="combined disable restart" src="https://github.com/user-attachments/assets/c7dac194-af25-4e6c-840a-544b4b006ccd" />
 
 ## 5.3 X Condition Experiment
 
@@ -287,7 +287,7 @@ Additional observations:
 
 **Combined X Condition Waveform:**
 
-<img width="1920" height="1080" alt="combined x condition" src="https://github.com/user-attachments/assets/c4d5af7b-d78f-4543-9ad7-98ac0cefb82d" />
+<img width="1920" height="1010" alt="combined x condition" src="https://github.com/user-attachments/assets/2eeab84c-6ddb-4c46-9532-1f713a4d91b3" />
 
 ## 5.4 Simulation Logs
 
@@ -309,7 +309,8 @@ VCD info: dumpfile vco_disable.vcd opened for output.
 src/module/task11_disable_testbench.v:68:
 $finish called at 5001000 (1ps)
 ```
-<img width="1920" height="1080" alt="Screenshot 2026-12-05 180252" src="https://github.com/user-attachments/assets/b1798740-48f7-4277-8d94-aecf196a84cc" />
+<img width="1920" height="1008" alt="Screenshot 2026-12-05 180252" src="https://github.com/user-attachments/assets/2faba3ce-7332-425e-aff0-f09a589a6520" />
+
 
 ### X Condition Simulation
 
