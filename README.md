@@ -46,6 +46,7 @@ The following hand-drawn timing waveforms represent the expected behaviour of th
 ##  Handwritten Predictions and Calculations
 <img width="967" height="1318" alt="image" src="https://github.com/user-attachments/assets/de1301ae-30a8-4352-931f-9712b6a8a085" />
 <img width="1032" height="1356" alt="image" src="https://github.com/user-attachments/assets/6ae18c8e-cee1-46db-a31c-0459d03554f5" />
+
 ## Answers for step4
 <img width="1600" height="1565" alt="WhatsApp Image 2026-12-06 at 12 38 23 PM" src="https://github.com/user-attachments/assets/4a869fde-4a2f-4c55-985e-f2de01cc1361" />
 <img width="1599" height="611" alt="WhatsApp Image 2026-12-06 at 12 38 42 PM" src="https://github.com/user-attachments/assets/504f4645-84cd-46af-851e-1eced9d74471" />
