@@ -1,116 +1,119 @@
-# VCO-DISABLE-AND-X-ON-ENABLE
-VCO Disable and X on Enable: Pre-synthesis simulation, clock behaviour analysis and verification.
-## Introduction
+# VCO Disable and X on Enable
 
-A Voltage-Controlled Oscillator (VCO) is an important component of a Phase-Locked Loop (PLL) that generates a clock signal.  
-This experiment studies the behaviour of the VCO when the enable signal (ENb_VCO) is disabled and when it receives an unknown (`X`) value.  
-The simulation observes the clock (CLK), processor state, and DAC output during these conditions.  
-Pre-synthesis simulation is performed using Icarus Verilog and GTKWave to analyse the clock behaviour.  
-The results are compared with the expected behaviour to understand clock stoppage, state retention, and restart conditions.
-## Objectives
+**VCO Disable and X on Enable: Pre-synthesis Simulation, Clock Behaviour Analysis and Verification**
+
+## 1. Introduction
+
+A Voltage-Controlled Oscillator (VCO) is an important component of a Phase-Locked Loop (PLL) that generates a clock signal.
+
+This experiment studies the behaviour of the VCO when its enable signal (`ENb_VCO`) is disabled and when it receives an unknown (`X`) value.
+
+The simulation observes the clock (`CLK`), processor state, processor output (`RV_TO_DAC`) and DAC output (`OUT`) during these conditions.
+
+Pre-synthesis simulation is performed using Icarus Verilog and GTKWave to analyse the clock behaviour.
+
+The results are compared with theoretical predictions to understand clock stoppage, state retention, clock restart and unknown clock conditions.
+
+## 2. Objectives
 
 1. To understand the working principle of the VCO in the VSDBabySoC design.
-2. To analyse the clock behaviour when the ENb_VCO signal is set to logic LOW.
-3. To study the effect of an unknown (`X`) value on the ENb_VCO signal.
-4. To observe the changes in CLK, processor state, RV_TO_DAC and DAC output.
-5. To verify the expected behaviour through pre-synthesis simulation using Icarus Verilog and GTKWave.
+2. To analyse clock behaviour when `ENb_VCO` is LOW.
+3. To study the effect of an unknown (`X`) value on `ENb_VCO`.
+4. To observe changes in `CLK`, processor state, `RV_TO_DAC` and DAC output.
+5. To verify the expected behaviour using pre-synthesis simulation.
 6. To compare theoretical predictions with actual simulation results.
-## Tools and Technologies Used
+7. To verify clock recovery after the X-condition interval.
+8. To investigate the effect of changing `ENb_VCO` while a half-period delay is pending.
 
-The following tools and technologies are used to perform the experiment:
+## 3. Tools and Technologies Used
 
 | Tool / Technology | Purpose |
 |---|---|
-| Ubuntu (WSL) | Linux environment for simulation |
+| Ubuntu (WSL) | Linux simulation environment |
 | Icarus Verilog | Verilog compilation and simulation |
-| VVP | Running compiled Verilog simulations |
-| GTKWave | Viewing and analysing simulation waveforms |
+| VVP | Running compiled simulations |
+| GTKWave | Viewing and analysing waveforms |
 | Verilog HDL | RTL design and testbench development |
 | TL-Verilog | RISC-V processor design |
 | VSDBabySoC | System-on-Chip simulation environment |
-| GitHub | Source code management and project documentation |
-## Hand-Drawn Block Diagram and Predicted Waveforms
+| GitHub | Source code management and documentation |
 
-### 1. Block Diagram
+## 4. Hand-Drawn Block Diagram and Predictions
 
-The following hand-drawn block diagram illustrates the PLL, VCO, RISC-V processor and DAC connections, along with the important signals involved in the experiment.
+### 4.1 Block Diagram
 
+The hand-drawn block diagram illustrates the PLL, VCO, RISC-V processor and DAC connections, along with the important signals involved in the experiment.
 
+The original hand-drawn diagram is available in the `handwritten/` folder.
 
-<img width="1315" height="813" alt="image" src="https://github.com/user-attachments/assets/b3abd9ff-627a-48f4-ad1d-944d3347a276" />
+### 4.2 Predicted Waveforms
 
-### 2. Predicted Waveforms
+The hand-drawn timing diagrams represent the expected behaviour of the clock and related signals during VCO disable and unknown enable conditions.
 
-The following hand-drawn timing waveforms represent the expected behaviour of the clock and related signals during VCO disable and unknown (X) enable conditions.
-<img width="887" height="1280" alt="WhatsApp Image 2026-12-06 at 12 04 46 PM" src="https://github.com/user-attachments/assets/a5a7b137-2130-41c2-8df9-21c9be9ba885" />
-##  Handwritten Predictions and Calculations
-<img width="967" height="1318" alt="image" src="https://github.com/user-attachments/assets/de1301ae-30a8-4352-931f-9712b6a8a085" />
-<img width="1032" height="1356" alt="image" src="https://github.com/user-attachments/assets/6ae18c8e-cee1-46db-a31c-0459d03554f5" />
+The predicted waveforms are available in the `handwritten/` folder.
 
-## Answers for step4
-<img width="1600" height="1565" alt="WhatsApp Image 2026-12-06 at 12 38 23 PM" src="https://github.com/user-attachments/assets/4a869fde-4a2f-4c55-985e-f2de01cc1361" />
-<img width="1599" height="611" alt="WhatsApp Image 2026-12-06 at 12 38 42 PM" src="https://github.com/user-attachments/assets/504f4645-84cd-46af-851e-1eced9d74471" />
+### 4.3 Handwritten Predictions and Calculations
 
-##  3. All Source Code
+The handwritten calculations and theoretical analysis are included in the `handwritten/` folder.
 
-The complete Verilog RTL, TL-Verilog, generated Verilog, testbench, header and simulation script files used in this experiment are included in this repository.
+### 4.4 Step 4 Analysis
 
-### 3.1 RTL and TL-Verilog Source Files
+The handwritten answers for the additional clock and VCO behaviour questions are included in the `handwritten/` folder.
 
-| Source File | Purpose |
-|---|---|
-| `src/module/avsdpll.v` | PLL and VCO behavioural model; generates the clock based on ENb_VCO. |
-| `src/module/avsddac.v` | DAC module that converts the digital input into analog output. |
-| `src/module/vsdbabysoc.v` | Top-level VSDBabySoC module connecting PLL, RISC-V core and DAC. |
-| `src/module/clk_gate.v` | Clock-gating module used in the SoC design. |
-| `src/module/rvmyth.tlv` | TL-Verilog source code of the RISC-V processor. |
+## 5. Source Code
 
-### 3.2 Header Files
+The complete RTL, TL-Verilog, generated Verilog, header files, testbenches and simulation scripts are included in this repository.
+
+### 5.1 RTL and TL-Verilog Source Files
 
 | Source File | Purpose |
 |---|---|
-| `src/include/sandpiper.vh` | SandPiper Verilog support definitions. |
-| `src/include/sp_verilog.vh` | Verilog support definitions. |
-| `src/include/sp_default.vh` | Default configuration definitions. |
-| `src/include/sandpiper_gen.vh` | Generated SandPiper support definitions. |
+| `src/module/avsdpll.v` | PLL and VCO behavioural model |
+| `src/module/avsddac.v` | DAC module |
+| `src/module/vsdbabysoc.v` | Top-level VSDBabySoC module |
+| `src/module/clk_gate.v` | Clock-gating module |
+| `src/module/rvmyth.tlv` | TL-Verilog source code of the RISC-V processor |
 
-### 3.3 Generated Verilog Files
-
-| Source File | Purpose |
-|---|---|
-| `generated/rvmyth.v` | Generated Verilog implementation of the RISC-V processor. |
-| `generated/rvmyth_gen.v` | Generated Verilog support code. |
-
-### 3.4 Testbench Files
+### 5.2 Header Files
 
 | Source File | Purpose |
 |---|---|
-| `testbench/baseline_testbench.v` | Baseline pre-synthesis simulation of VSDBabySoC. |
-| `testbench/task11_testbench.v` | Combined VCO disable, restart and X-condition experiment. |
-| `testbench/task11_disable_testbench.v` | Tests VCO disable and clock restart behaviour. |
-| `testbench/task11_x_testbench.v` | Tests the effect of an unknown X value on ENb_VCO. |
+| `src/include/sandpiper.vh` | SandPiper support definitions |
+| `src/include/sp_verilog.vh` | Verilog support definitions |
+| `src/include/sp_default.vh` | Default configuration definitions |
+| `src/include/sandpiper_gen.vh` | Generated SandPiper support definitions |
 
-### 3.5 Simulation Scripts
+### 5.3 Generated Verilog Files
+
+| Source File | Purpose |
+|---|---|
+| `generated/rvmyth.v` | Generated Verilog implementation of the RISC-V processor |
+| `generated/rvmyth_gen.v` | Generated Verilog support code |
+
+### 5.4 Testbench Files
+
+| Testbench | Purpose |
+|---|---|
+| `testbench/baseline_testbench.v` | Baseline pre-synthesis simulation |
+| `testbench/task11_testbench.v` | Combined VCO disable, restart and X-condition experiment |
+| `testbench/task11_disable_testbench.v` | VCO disable and restart experiment |
+| `testbench/task11_x_testbench.v` | X-condition and recovery experiment |
+| `testbench/task11_delay_testbench.v` | Delay-interruption experiment |
+
+### 5.5 Simulation Scripts
 
 | Script | Purpose |
 |---|---|
-| `scripts/run_baseline.sh` | Compiles and runs the baseline simulation. |
-| `scripts/run_disable.sh` | Compiles and runs the VCO disable and restart simulation. |
-| `scripts/run_x_condition.sh` | Compiles and runs the X-condition simulation. |
+| `scripts/run_baseline.sh` | Runs baseline simulation |
+| `scripts/run_disable.sh` | Runs VCO disable simulation |
+| `scripts/run_x_condition.sh` | Runs X-condition simulation |
+| `scripts/run_delay_test.sh` | Runs delay-interruption simulation |
 
 All simulations use Icarus Verilog for compilation and VVP for execution. GTKWave is used to inspect the generated VCD waveforms.
-# 4. Simulation Inputs
 
-## 4.1 Tools Used
+## 6. Simulation Inputs and Methodology
 
-- Ubuntu / WSL
-- Icarus Verilog (`iverilog`)
-- VVP Simulator
-- GTKWave
-- VSDBabySoC Verilog source files
-- TL-Verilog
-
-## 4.2 Baseline Simulation
+### 6.1 Baseline Simulation
 
 The original VSDBabySoC pre-synthesis simulation is executed using:
 
@@ -121,10 +124,11 @@ make pre_synth_sim
 
 The simulation generates the baseline VCD waveform.
 
+### 6.2 VCO Disable Experiment
 
-## 4.3 VCO Disable Experiment – Testbench Stimulus
+The testbench initially sets `ENb_VCO` LOW and then enables the VCO.
 
-The testbench initially sets ENb_VCO to 0 and then enables the VCO.
+The main stimulus is:
 
 ```verilog
 REF = 0;
@@ -144,28 +148,24 @@ fork
 join
 ```
 
-**Expected Operation:**
+**Expected operation:**
 
-- ENb_VCO = 1: Normal clock operation.
-- ENb_VCO = 0: VCO disabled for 2 µs.
-- ENb_VCO = 1: Clock generation resumes.
+- `ENb_VCO = 1`: Normal clock generation.
+- `ENb_VCO = 0`: VCO is disabled for 2 µs.
+- `ENb_VCO = 1`: Clock generation resumes.
 
-### Compilation and Simulation
+Run the simulation:
 
 ```bash
 cd ~/TASK-11-VCO-DISABLE-X
-
 ./scripts/run_disable.sh
 ```
 
-### Testbench and Execution
+### 6.3 X-Condition and Recovery Experiment
 
-<img width="1920" height="278" alt="vco disable simulation" src="https://github.com/user-attachments/assets/19cc615f-9704-4606-8df2-c005c10fa6da" />
+The X-condition testbench drives `ENb_VCO` to an unknown value for 1 µs and then restores it to logic HIGH.
 
-
-## 4.4 X Condition Experiment – Testbench Stimulus
-
-The X-condition testbench uses the following stimulus:
+The stimulus is:
 
 ```verilog
 REF = 0;
@@ -181,89 +181,166 @@ fork
         #2000 ENb_VCO = 0;
         #2000 ENb_VCO = 1;
         #2000 ENb_VCO = 1'bx;
+        #1000 ENb_VCO = 1;
         #1000 $finish;
     end
 join
 ```
 
-**Expected Operation:**
+**Expected operation:**
 
-- ENb_VCO = 1: Normal clock operation.
-- ENb_VCO = 0: VCO disabled.
-- ENb_VCO = 1: Clock restarts.
-- ENb_VCO = X: Unknown clock condition for 1 µs.
+- `ENb_VCO = 1`: Normal clock generation.
+- `ENb_VCO = 0`: Clock stops.
+- `ENb_VCO = 1`: Clock restarts.
+- `ENb_VCO = X`: Clock becomes unknown.
+- `ENb_VCO = 1` again: Recovery is tested.
 
-### Compilation and Simulation
+Run the simulation:
 
 ```bash
 cd ~/TASK-11-VCO-DISABLE-X
-
 ./scripts/run_x_condition.sh
 ```
 
-### Testbench and Execution Evidence
+### 6.4 Register x17 Monitoring
 
-<img width="1920" height="1012" alt="baseline waveform" src="https://github.com/user-attachments/assets/107a26af-8cbf-4a20-953e-2a0bd3a7a1cc" />
+To observe processor state during the X-condition interval, a temporary simulation debug signal is added to monitor register x17.
 
+```verilog
+wire [31:0] debug_x17;
+assign debug_x17 = CPU_Xreg_value_a5[17];
+```
 
-## 4.5 Waveform Signals Observed
+This signal is used only for simulation observation. It does not change the functional processor logic.
 
-The following signals are monitored in GTKWave:
+The waveform is used to check whether the monitored register retains its observed value during the X-condition interval and how it behaves after clock recovery.
 
-| Signal | Description |
+### 6.5 Delay-Interruption Experiment
+
+The PLL behavioural model contains the following clock-generation statement:
+
+```verilog
+#(period / 2.0);
+```
+
+This delay occurs inside the `always @(CLK or ENb_VCO)` block.
+
+If `ENb_VCO` changes while this delay is pending, the already executing procedural process is not automatically cancelled.
+
+The delay-interruption testbench changes `ENb_VCO` to LOW during the pending half-period delay.
+
+The experiment investigates whether a pending clock assignment occurs before the clock settles LOW.
+
+Run the experiment using:
+
+```bash
+cd ~/TASK-11-VCO-DISABLE-X
+./scripts/run_delay_test.sh
+```
+
+The generated VCD waveform is inspected in GTKWave to analyse the exact transition sequence.
+
+## 7. Reference Clock and Reset Timing
+
+### 7.1 Baseline Reference Clock
+
+The baseline testbench toggles the reference clock approximately every 141.665 ns.
+
+Therefore:
+
+- REF half-period = 141.665 ns.
+- REF period = 283.33 ns.
+- REF frequency ≈ 3.53 MHz.
+
+The PLL calculates the clock period using:
+
+```verilog
+period = refpd / 8.0;
+```
+
+Therefore:
+
+```text
+CLK period = 283.33 / 8
+           ≈ 35.416 ns
+```
+
+### 7.2 Custom Experiment Reference Clock
+
+The custom experiment testbenches use:
+
+```verilog
+forever #100 REF = ~REF;
+```
+
+Therefore:
+
+- REF half-period = 100 ns.
+- REF period = 200 ns.
+- REF frequency = 5 MHz.
+
+The expected clock period after the reference period is established is:
+
+```text
+CLK period = 200 / 8
+           = 25 ns
+```
+
+Therefore:
+
+```text
+CLK frequency = 40 MHz
+```
+
+The difference between the baseline and custom clock periods occurs because their reference clock periods are different.
+
+### 7.3 Reset Sequence
+
+The testbench applies reset using:
+
+```verilog
+reset = 0;
+
+#20 reset = 1;
+#100 reset = 0;
+```
+
+Reset sequence:
+
+| Time | Reset |
 |---|---|
-| REF | Reference clock |
-| ENb_VCO | VCO enable control |
-| CLK | PLL output clock |
-| reset | Processor reset |
-| RV_TO_DAC[9:0] | Processor output to DAC |
-| OUT | DAC output |
+| 0–20 ns | LOW |
+| 20–120 ns | HIGH |
+| After 120 ns | LOW |
 
-The generated VCD files are opened using GTKWave for waveform analysis.
+Reset is active HIGH for 100 ns.
 
-## Baseline Clock Timing:
+## 8. Simulation Outputs and Observations
 
-- The baseline testbench toggles REF after every 141.665 ns.
-- Therefore, the complete REF clock period is approximately 283.33 ns.
-- The REF frequency is approximately 3.53 MHz.
-- The PLL calculates the CLK period using `period = refpd / 8`.
-- Therefore, the baseline CLK period is approximately 35.416 ns.
+### 8.1 Baseline Simulation
 
-## Custom Experiment Clock:
-
-- The custom testbench toggles REF every 100 ns.
-- Therefore, its complete REF period is 200 ns.
-- The expected CLK period is 200 / 8 = 25 ns.
-- The expected CLK frequency is 40 MHz.
-
-The difference between the baseline and custom CLK periods occurs because their REF clock periods are different.
-# 5. Simulation Outputs
-
-## 5.1 Baseline Simulation
-
-The baseline pre-synthesis simulation shows the normal operation of VSDBabySoC.
+The baseline pre-synthesis simulation shows normal VSDBabySoC operation.
 
 **Observations:**
 
-- ENb_VCO remains HIGH (1).
-- CLK continuously toggles.
-- REF continuously toggles.
+- `ENb_VCO` remains HIGH.
+- `CLK` continuously toggles.
+- `REF` continuously toggles.
 - The processor executes instructions.
-- RV_TO_DAC[9:0] changes during processor execution.
-- OUT changes according to the DAC input.
+- `RV_TO_DAC[9:0]` changes during processor execution.
+- `OUT` changes according to the DAC input.
 
-**Baseline Waveform:**
-<img width="1920" height="1012" alt="baseline waveform" src="https://github.com/user-attachments/assets/81412275-268b-41f0-9683-1fc1d8b1f8dc" />
+The baseline waveform is available in `screenshots/`.
 
+The original VCD and simulation log are available in `logs/baseline/`.
 
+### 8.2 VCO Disable Experiment
 
-## 5.2 VCO Disable Experiment
+In this experiment, `ENb_VCO` is driven LOW for 2 µs.
 
-In this experiment, ENb_VCO is driven LOW for 2 µs.
+**Waveform observations:**
 
-**Waveform Observations:**
-
-| Time Interval | ENb_VCO | CLK | Observation |
+| Approximate Time Interval | ENb_VCO | CLK | Observation |
 |---|---|---|---|
 | 0–2 µs | 1 | Toggles | Normal operation |
 | 2–4 µs | 0 | LOW | Clock stops |
@@ -272,89 +349,142 @@ In this experiment, ENb_VCO is driven LOW for 2 µs.
 Additional observations:
 
 - REF continues toggling during the clock stop.
-- RV_TO_DAC[9:0] retains its previous value during the clock stop.
-- OUT remains unchanged while its input remains unchanged.
+- `RV_TO_DAC[9:0]` retains its observed value during the clock-stop interval.
+- DAC output remains unchanged while its input remains unchanged.
 
-**Full VCO Disable Waveform:**
-<img width="1920" height="1010" alt="vco diasable full waveform" src="https://github.com/user-attachments/assets/60633765-a3f7-496a-9df4-0ba9b8b4facf" />
+The full waveform and combined disable/restart waveform are available in `screenshots/`.
 
-**Combined Disable and Restart Waveform:**
+The VCD and simulation log are available in `logs/disable/`.
 
-<img width="1920" height="1018" alt="combined disable restart" src="https://github.com/user-attachments/assets/c7dac194-af25-4e6c-840a-544b4b006ccd" />
+### 8.3 X-Condition Experiment
 
-## 5.3 X Condition Experiment
+In this experiment, `ENb_VCO` is driven to `1'bx` for 1 µs.
 
-In this experiment, ENb_VCO is driven to `1'bx` for 1 µs.
+**Waveform observations:**
 
-**Waveform Observations:**
-
-| Time Interval | ENb_VCO | CLK | Observation |
+| Approximate Time Interval | ENb_VCO | CLK | Observation |
 |---|---|---|---|
 | 0–2 µs | 1 | Toggles | Normal operation |
 | 2–4 µs | 0 | LOW | Clock stops |
 | 4–6 µs | 1 | Toggles | Clock restarts |
 | 6–7 µs | X | X | Unknown clock condition |
+| 7–8 µs | 1 | Toggles | Clock recovery |
 
 Additional observations:
 
 - REF continues toggling.
-- CLK becomes X when ENb_VCO becomes X.
-- RV_TO_DAC[9:0] holds its last visible value in the observed X-condition waveform.
-- Processor behaviour is not reliable with an unknown clock.
+- CLK becomes X when `ENb_VCO` becomes X.
+- The monitored processor output retains its last visible value in the observed waveform.
+- Processor behaviour cannot be considered reliable while the clock is unknown.
+- When `ENb_VCO` returns HIGH, the waveform shows clock recovery.
 
-**Combined X Condition Waveform:**
+The combined X-condition waveform and recovery waveform are available in `screenshots/`.
 
-<img width="1920" height="1010" alt="combined x condition" src="https://github.com/user-attachments/assets/2eeab84c-6ddb-4c46-9532-1f713a4d91b3" />
+The VCD and simulation log are available in `logs/x_condition/`.
 
-## 5.4 Simulation Logs
+### 8.4 Register x17 Waveform
 
-### Baseline Simulation
+The temporary `debug_x17` signal is used to monitor register x17.
 
-The baseline simulation completes successfully.
+The waveform shows the observed register value during the X-condition interval and its behaviour after clock recovery.
+
+This is evidence for the monitored register only; it does not establish that every processor register retains its value.
+
+The register monitoring waveform is available in `screenshots/`.
+
+### 8.5 Delay-Interruption Waveform
+
+The delay-interruption experiment investigates the behaviour of a pending half-period delay when `ENb_VCO` changes to LOW.
+
+The VCD waveform and simulation log are available in `logs/delay/`.
+
+The corresponding waveform screenshot is available in `screenshots/`.
+
+## 9. Simulation Logs
+
+The repository contains the simulation logs for the following experiments:
+
+| Experiment | VCD File | Log File |
+|---|---|---|
+| Baseline | `logs/baseline/pre_synth_sim.vcd` | `logs/baseline/simulation.log` |
+| VCO Disable | `logs/disable/vco_disable.vcd` | `logs/disable/simulation.log` |
+| X Condition and Recovery | `logs/x_condition/vco_x.vcd` | `logs/x_condition/simulation.log` |
+| Delay Interruption | `logs/delay/vco_delay.vcd` | `logs/delay/simulation.log` |
+
+The compiled simulation executables are not required to reproduce the results because the shell scripts compile the testbenches before running them.
+
+## 10. Prediction vs Simulation Results
+
+| Condition | Predicted Behaviour | Actual Simulation Result |
+|---|---|---|
+| Normal operation | CLK toggles continuously and the processor executes instructions. | CLK toggles and processor output changes. |
+| VCO disabled (`ENb_VCO = 0`) | CLK stops and processor state holds without active clock edges. | CLK becomes LOW and the monitored processor output retains its observed value. |
+| VCO re-enabled (`ENb_VCO = 1`) | CLK resumes and processor execution continues. | CLK starts toggling again. |
+| Unknown enable (`ENb_VCO = X`) | CLK becomes unknown and processor operation becomes unreliable. | CLK becomes X and the monitored processor output holds its last visible value in the observed waveform. |
+| X-condition recovery | Clock generation should recover when the enable returns HIGH. | The waveform shows CLK toggling again after `ENb_VCO` returns HIGH. |
+| Delay interruption | A pending half-period delay may still execute after the enable changes. | The delay-interruption VCD is provided for waveform verification. |
+
+## 11. Conclusion
+
+The simulations demonstrate how the VCO enable signal affects clock generation in the VSDBabySoC design.
+
+When `ENb_VCO` is LOW, the clock stops and the monitored processor output retains its observed value.
+
+When `ENb_VCO` returns HIGH, clock generation resumes.
+
+When `ENb_VCO` becomes X, the PLL behavioural model produces an unknown clock, making processor operation unreliable.
+
+The additional X-recovery experiment confirms that clock generation resumes when the enable signal returns HIGH.
+
+The register x17 waveform provides additional evidence about the behaviour of a monitored processor register during the X-condition interval.
+
+The delay-interruption experiment demonstrates why procedural delays and Verilog event scheduling must be considered when analysing clock-control behaviour.
+
+## 12. Repository Structure
 
 ```text
-VCD info: dumpfile pre_synth_sim.vcd opened for output.
-$finish called at 84999000 (1ps)
+VCO-DISABLE-AND-X-ON-ENABLE/
+│
+├── src/
+│   ├── module/
+│   └── include/
+│
+├── testbench/
+│   ├── baseline_testbench.v
+│   ├── task11_testbench.v
+│   ├── task11_disable_testbench.v
+│   ├── task11_x_testbench.v
+│   └── task11_delay_testbench.v
+│
+├── scripts/
+│   ├── run_baseline.sh
+│   ├── run_disable.sh
+│   ├── run_x_condition.sh
+│   └── run_delay_test.sh
+│
+├── generated/
+│   ├── rvmyth.v
+│   └── rvmyth_gen.v
+│
+├── logs/
+│   ├── baseline/
+│   ├── disable/
+│   ├── x_condition/
+│   └── delay/
+│
+├── screenshots/
+│
+├── handwritten/
+│
+└── README.md
 ```
 
-### VCO Disable Simulation
+## 13. Project Files
 
-The simulation completes successfully.
-
-```text
-VCD info: dumpfile vco_disable.vcd opened for output.
-src/module/task11_disable_testbench.v:68:
-$finish called at 5001000 (1ps)
-```
-<img width="1920" height="1008" alt="Screenshot 2026-12-05 180252" src="https://github.com/user-attachments/assets/2faba3ce-7332-425e-aff0-f09a589a6520" />
-
-
-### X Condition Simulation
-
-The simulation completes successfully.
-
-```text
-VCD info: dumpfile vco_disable.vcd opened for output.
-src/module/task11_x_testbench.v:69:
-$finish called at 7001000 (1ps)
-```
-<img width="817" height="380" alt="Screenshot 2026-12-06 105718" src="https://github.com/user-attachments/assets/b78e2b90-c4a4-4ca8-9b61-7a09d284eb52" />
-
-The X-condition testbench uses a separate output directory, so its VCD filename does not conflict with the VCO-disable waveform.
-
-## 6. Prediction vs Simulation Results
-
-| Condition | Predicted Behaviour | Actual Simulation Result | Reason for Difference |
-|---|---|---|---|
-| Normal operation | CLK toggles continuously and the processor executes instructions. | CLK toggles and RV_TO_DAC changes. | No significant difference. |
-| VCO disabled (ENb_VCO = 0) | CLK stops and the processor retains its previous state. | CLK becomes LOW and RV_TO_DAC holds its previous value. | Matches the prediction because no active clock edges occur. |
-| VCO re-enabled (ENb_VCO = 1) | CLK resumes and the processor continues execution. | CLK starts toggling and RV_TO_DAC changes again. | Matches the prediction as clock generation resumes. |
-| Unknown enable (ENb_VCO = X) | CLK becomes unknown and processor operation becomes unpredictable. | CLK becomes X, while RV_TO_DAC holds its last visible value in the observed waveform. | The behavioural PLL model explicitly assigns X to CLK. The processor does not receive reliable clock edges. |
-
-## 7. Conclusion
-
-The simulation results mostly match the predicted behaviour of the VCO enable control.  
-When ENb_VCO is LOW, the clock stops and the processor output retains its previous value.  
-When ENb_VCO returns HIGH, clock generation resumes and processor execution continues.  
-When ENb_VCO becomes X, the PLL model produces an unknown clock, making processor operation unreliable.  
-Any difference between prediction and simulation comes from the behavioural Verilog model, event scheduling and pending `#delay` operations, rather than ideal clock behaviour.
+- `src/` – RTL, TL-Verilog and header files.
+- `testbench/` – Testbenches for baseline and VCO experiments.
+- `scripts/` – Shell scripts for compiling and running simulations.
+- `generated/` – Generated Verilog files.
+- `logs/` – VCD waveforms and simulation logs.
+- `screenshots/` – GTKWave and terminal screenshots.
+- `handwritten/` – Hand-drawn block diagrams, predicted waveforms and handwritten calculations.
