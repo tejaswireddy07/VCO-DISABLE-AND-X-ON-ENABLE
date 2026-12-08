@@ -1,0 +1,2 @@
+VCD info: dumpfile vco_delay.vcd opened for output.
+/home/tejaswi/TASK-11-VCO-DISABLE-X/testbench/task11_delay_testbench.v:62: $finish called at 670000 (1ps)
