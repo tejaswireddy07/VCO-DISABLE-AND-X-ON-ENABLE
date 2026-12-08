@@ -1,0 +1,2 @@
+VCD info: dumpfile pre_synth_sim.vcd opened for output.
+/home/tejaswi/TASK-11-VCO-DISABLE-X/testbench/baseline_testbench.v:63: $finish called at 84999000 (1ps)
