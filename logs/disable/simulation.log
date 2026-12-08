@@ -1,0 +1,2 @@
+VCD info: dumpfile vco_disable.vcd opened for output.
+/home/tejaswi/TASK-11-VCO-DISABLE-X/testbench/task11_disable_testbench.v:68: $finish called at 5001000 (1ps)
