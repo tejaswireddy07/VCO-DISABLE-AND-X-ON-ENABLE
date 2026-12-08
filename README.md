@@ -212,7 +212,7 @@ assign debug_x17 = CPU_Xreg_value_a5[17];
 ```
 
 This signal is used only for simulation observation. It does not change the functional processor logic.
-
+The debug wire is added to `generated/rvmyth.v` for simulation observation only. It does not modify the processor's functional logic.
 The waveform is used to check whether the monitored register retains its observed value during the X-condition interval and how it behaves after clock recovery.
 
 ### 6.5 Delay-Interruption Experiment
@@ -392,13 +392,25 @@ This is evidence for the monitored register only; it does not establish that eve
 
 The register monitoring waveform is available in `screenshots/`.
 
-### 8.5 Delay-Interruption Waveform
+### 8.5 Delay-Interruption Experiment
 
-The delay-interruption experiment investigates the behaviour of a pending half-period delay when `ENb_VCO` changes to LOW.
+The delay-interruption experiment investigates what happens when `ENb_VCO` changes to LOW while the PLL is waiting inside the half-period delay.
 
-The VCD waveform and simulation log are available in `logs/delay/`.
+**Waveform observations:**
 
-The corresponding waveform screenshot is available in `screenshots/`.
+- Initially, CLK is HIGH and `ENb_VCO` is HIGH.
+- `ENb_VCO` changes to LOW at approximately 170 ns.
+- CLK remains HIGH briefly after the enable signal becomes LOW.
+- At approximately 176 ns, CLK makes one final transition to LOW.
+- CLK remains LOW afterward.
+
+**Explanation:**
+
+The `#(period / 2.0)` delay is not automatically cancelled when `ENb_VCO` changes. The already-running procedural execution can complete its pending delayed assignment. The LOW branch also assigns CLK to LOW.
+
+Therefore, the waveform shows one final transition before CLK settles LOW.
+
+The delay-interruption waveform is available in `screenshots/`, and its VCD and simulation log are available in `logs/delay/`.
 
 ## 9. Simulation Logs
 
@@ -422,8 +434,7 @@ The compiled simulation executables are not required to reproduce the results be
 | VCO re-enabled (`ENb_VCO = 1`) | CLK resumes and processor execution continues. | CLK starts toggling again. |
 | Unknown enable (`ENb_VCO = X`) | CLK becomes unknown and processor operation becomes unreliable. | CLK becomes X and the monitored processor output holds its last visible value in the observed waveform. |
 | X-condition recovery | Clock generation should recover when the enable returns HIGH. | The waveform shows CLK toggling again after `ENb_VCO` returns HIGH. |
-| Delay interruption | A pending half-period delay may still execute after the enable changes. | The delay-interruption VCD is provided for waveform verification. |
-
+| Delay interruption | A pending half-period delay may complete after ENb_VCO changes to LOW. | CLK remains HIGH briefly and then makes one final transition to LOW before stopping. | The pending procedural delay is not automatically cancelled. |
 ## 11. Conclusion
 
 The simulations demonstrate how the VCO enable signal affects clock generation in the VSDBabySoC design.
@@ -438,7 +449,7 @@ The additional X-recovery experiment confirms that clock generation resumes when
 
 The register x17 waveform provides additional evidence about the behaviour of a monitored processor register during the X-condition interval.
 
-The delay-interruption experiment demonstrates why procedural delays and Verilog event scheduling must be considered when analysing clock-control behaviour.
+During the delay-interruption experiment, CLK makes one final transition to LOW after ENb_VCO becomes LOW because the pending procedural delay is not automatically cancelled.
 
 ## 12. Repository Structure
 
