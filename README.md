@@ -434,7 +434,7 @@ The compiled simulation executables are not required to reproduce the results be
 | VCO re-enabled (`ENb_VCO = 1`) | CLK resumes and processor execution continues. | CLK starts toggling again. |
 | Unknown enable (`ENb_VCO = X`) | CLK becomes unknown and processor operation becomes unreliable. | CLK becomes X and the monitored processor output holds its last visible value in the observed waveform. |
 | X-condition recovery | Clock generation should recover when the enable returns HIGH. | The waveform shows CLK toggling again after `ENb_VCO` returns HIGH. |
-| Delay interruption | A pending half-period delay may complete after ENb_VCO changes to LOW. | CLK remains HIGH briefly and then makes one final transition to LOW before stopping. | The pending procedural delay is not automatically cancelled. |
+| Delay interruption | A pending half-period delay may complete after ENb_VCO changes to LOW. | The waveform shows CLK makes one final transition to LOW at approximately 176 ns, then remains LOW. |
 ## 11. Conclusion
 
 The simulations demonstrate how the VCO enable signal affects clock generation in the VSDBabySoC design.
@@ -449,7 +449,7 @@ The additional X-recovery experiment confirms that clock generation resumes when
 
 The register x17 waveform provides additional evidence about the behaviour of a monitored processor register during the X-condition interval.
 
-During the delay-interruption experiment, CLK makes one final transition to LOW after ENb_VCO becomes LOW because the pending procedural delay is not automatically cancelled.
+During the delay-interruption experiment, CLK makes one final transition to LOW after ENb_VCO changes to LOW because the pending half-period delay is not cancelled.
 
 ## 12. Repository Structure
 
